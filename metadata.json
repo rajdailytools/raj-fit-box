@@ -1,0 +1,6 @@
+{
+  "name": "RajFitBox",
+  "description": "Smart Fitness Tools. Made Simple. Free online BMI, BMR, TDEE, calorie, protein, macro, body fat, running pace, and workout calculators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

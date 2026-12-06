@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RajFitBox — Smart Fitness Tools. Made Simple.</title>
+    <meta
+      name="description"
+      content="Calculate your BMI, daily calories, protein needs, BMR, TDEE, body measurements, running pace, and workout metrics with 15 free online fitness tools."
+    />
+    <link rel="canonical" href="https://rajfitbox.online/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#16834A" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RajFitBox" />
+    <meta property="og:url" content="https://rajfitbox.online/" />
+    <meta property="og:title" content="RajFitBox — Smart Fitness Tools. Made Simple." />
+    <meta
+      property="og:description"
+      content="Calculate your BMI, daily calories, protein needs, BMR, TDEE, body measurements, running pace, and workout metrics with 15 free online fitness tools."
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RajFitBox — Smart Fitness Tools. Made Simple." />
+    <meta
+      name="twitter:description"
+      content="Calculate your BMI, daily calories, protein needs, BMR, TDEE, body measurements, running pace, and workout metrics with 15 free online fitness tools."
+    />
+
+    <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Theme bootstrap (prevents flash before hydration) -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('rajfitbox-theme');
+          if (stored === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- WebSite Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "RajFitBox",
+        "url": "https://rajfitbox.online",
+        "description": "Free online fitness tools platform providing body measurement calculators, nutrition calculators, workout utilities, and running calculators.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "RajToolBox Network",
+          "founder": {
+            "@type": "Person",
+            "name": "Raj Singh"
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-white text-[#202B25] dark:bg-[#0B120E] dark:text-[#ECF5F0] antialiased selection:bg-[#B8E9CA] selection:text-[#0F3D22]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
