@@ -20,6 +20,7 @@ import { ToolCard } from '../components/ToolCard';
 import { FeaturedBmiWidget } from '../components/FeaturedBmiWidget';
 import { FAQ } from '../components/FAQ';
 import { HealthDisclaimer } from '../components/HealthDisclaimer';
+import { AdsterraBanner300x250, AdsterraMobileBanner320x50 } from '../components/AdsterraAd';
 
 const OVERVIEW_SLUGS = [
   'bmi-calculator',
@@ -348,6 +349,11 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Mobile-only 320x50 Banner — Separated from navigation and calculator inputs */}
+      <div className="mx-auto max-w-6xl px-4 pb-10 sm:px-6 md:hidden">
+        <AdsterraMobileBanner320x50 />
+      </div>
+
       {/* 3. FEATURED BMI CALCULATOR */}
       <section aria-label="Featured BMI calculator" className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
         <FeaturedBmiWidget />
@@ -448,6 +454,11 @@ export function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* 300x250 Content Banner — Visually separated between sections */}
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
+        <AdsterraBanner300x250 />
+      </div>
 
       {/* 6. WHY CHOOSE RAJFITBOX */}
       <section

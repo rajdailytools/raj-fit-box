@@ -8,6 +8,7 @@ import { ToolIcon } from './ToolIcon';
 import { FAQ } from './FAQ';
 import { RelatedTools } from './RelatedTools';
 import { HealthDisclaimer } from './HealthDisclaimer';
+import { AdsterraBanner300x250, AdsterraMobileBanner320x50 } from './AdsterraAd';
 
 interface ToolPageLayoutProps {
   tool: ToolMeta;
@@ -83,6 +84,11 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
         </div>
       </section>
 
+      {/* Adsterra 300x250 Banner — Below interactive tool, before detailed guide */}
+      <div className="mt-10">
+        <AdsterraBanner300x250 />
+      </div>
+
       {/* 11, 12, 13. Formula Explanation, Example Calculation & How to Use */}
       <section className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7 space-y-8">
@@ -149,6 +155,11 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
       {/* 15. FAQs */}
       <div className="mt-14">
         <FAQ items={tool.faqs} heading={`${tool.shortTitle} FAQs`} />
+      </div>
+
+      {/* Adsterra 320x50 Mobile Banner — Mobile viewports only, separated from controls */}
+      <div className="mt-10 md:hidden">
+        <AdsterraMobileBanner320x50 />
       </div>
 
       {/* 14. Related Tools */}
