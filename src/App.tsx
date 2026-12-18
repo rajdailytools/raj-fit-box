@@ -12,6 +12,8 @@ import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
 import { DisclaimerPage } from './pages/DisclaimerPage';
+import { CountryPage } from './pages/CountryPage';
+import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 function ScrollToTop() {
@@ -45,6 +47,8 @@ export default function App() {
             <Route path="/tools/:slug" element={<ToolDetailPage />} />
             <Route path="/categories" element={<CategoriesPage />} />
             <Route path="/categories/:categoryId" element={<CategoriesPage />} />
+            <Route path="/country/:countryId" element={<CountryPage />} />
+            <Route path="/articles/:slug" element={<ArticleDetailPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

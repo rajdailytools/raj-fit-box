@@ -17,6 +17,17 @@ export interface SEOOptions {
     description: string;
     category: string;
   };
+  article?: {
+    headline: string;
+    description: string;
+    datePublished: string;
+    inLanguage: string;
+    image?: string;
+  };
+  webPage?: {
+    name: string;
+    description: string;
+  };
 }
 
 function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: string) {
@@ -46,6 +57,8 @@ export function useSEO({
   ogType = 'website',
   breadcrumbs,
   softwareApp,
+  article,
+  webPage,
 }: SEOOptions) {
   useEffect(() => {
     const normalizedPath = path.startsWith('/') ? path : `/${path}`;
@@ -68,6 +81,21 @@ export function useSEO({
     existingDynamicScripts.forEach((node) => node.remove());
 
     const schemas: Record<string, unknown>[] = [];
+
+    if (webPage) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: webPage.name,
+        description: webPage.description,
+        url: canonicalUrl,
+        isPartOf: {
+          '@type': 'WebSite',
+          name: SITE_CONFIG.name,
+          url: SITE_CONFIG.domain,
+        },
+      });
+    }
 
     if (breadcrumbs && breadcrumbs.length > 0) {
       schemas.push({
@@ -105,6 +133,31 @@ export function useSEO({
       });
     }
 
+    if (article) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: article.headline,
+        description: article.description,
+        datePublished: article.datePublished,
+        dateModified: article.datePublished,
+        inLanguage: article.inLanguage,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+        author: {
+          '@type': 'Organization',
+          name: SITE_CONFIG.name,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_CONFIG.network,
+        },
+        ...(article.image ? { image: `${SITE_CONFIG.domain}${article.image}` } : {}),
+      });
+    }
+
     schemas.forEach((schemaObj) => {
       const script = document.createElement('script');
       script.type = 'application/ld+json';
@@ -116,5 +169,5 @@ export function useSEO({
     return () => {
       document.querySelectorAll('script[data-rajfitbox-ld="true"]').forEach((node) => node.remove());
     };
-  }, [title, description, path, ogType, breadcrumbs, softwareApp]);
+  }, [title, description, path, ogType, breadcrumbs, softwareApp, article, webPage]);
 }
